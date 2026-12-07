@@ -351,3 +351,9 @@ Row-level locking in checkout (`select_for_update`) becomes fully effective on P
 * Analytics are computed on request; very large stores would want caching or pre-aggregated tables.
 * The dev server is not a production server (use gunicorn/uvicorn behind nginx).
 * Google Fonts are loaded from the internet when available.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
