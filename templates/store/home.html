@@ -3,20 +3,29 @@
 {% block title %}NovaMart: Find the good stuff{% endblock %}
 {% block content %}
 <section class="hero" aria-labelledby="hero-title">
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora-blob b1"></span>
+    <span class="aurora-blob b2"></span>
+    <span class="aurora-blob b3"></span>
+    <span class="aurora-blob b4"></span>
+    <span class="aurora-blob b5"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
   <div class="container hero-inner">
-    <div>
-      <h1 id="hero-title">Find the good stuff.</h1>
-      <p class="lead">Headphones that sound right, sneakers that feel right, and a notebook for every idea. Six departments, fair prices, one cart.</p>
-      <div class="cta">
-        <a class="btn btn-primary btn-lg" href="{% url 'catalog:list' %}">Shop all products <svg class="icon"><use href="#i-arrow"/></svg></a>
+    <div class="hero-copy">
+      <span class="hero-kicker hero-anim" style="--d:.05s"><span class="pulse-dot"></span>New season &middot; Six departments</span>
+      <h1 id="hero-title" class="hero-title">Find the good stuff.</h1>
+      <p class="lead hero-anim" style="--d:.2s">Headphones that sound right, sneakers that feel right, and a notebook for every idea. Six departments, fair prices, one cart.</p>
+      <div class="cta hero-anim" style="--d:.28s">
+        <a class="btn btn-primary btn-lg" data-magnetic href="{% url 'catalog:list' %}">Shop all products <svg class="icon"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-ghost btn-lg" href="{% url 'catalog:list' %}?sort=popular">See what's popular</a>
       </div>
-      <div class="hero-points">
+      <div class="hero-points hero-anim" style="--d:.36s">
         <span><svg class="icon"><use href="#i-truck"/></svg>Free delivery over &#8377;999</span>
         <span><svg class="icon"><use href="#i-refresh"/></svg>Easy cart &amp; checkout</span>
       </div>
     </div>
-    <div class="collage" aria-label="Featured products">
+    <div class="collage" aria-label="Featured products" data-parallax="0.05">
       {% for p in hero_products %}
       <a href="{{ p.get_absolute_url }}" aria-label="{{ p.name }}, {{ p.price|inr }}">
         <img src="{{ p.image_url }}" alt="{{ p.name }}" {% if forloop.first %}fetchpriority="high"{% endif %}>
@@ -25,9 +34,27 @@
       {% endfor %}
     </div>
   </div>
+  <a class="scroll-cue" href="#home-sections" aria-label="Scroll to content"><span>Scroll</span><span class="line"></span></a>
 </section>
 
-<div class="container">
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span><i class="dot"></i>Free delivery over &#8377;999</span>
+      <span><i class="dot"></i>Curated picks across six departments</span>
+      <span><i class="dot"></i>Demo checkout &middot; no real payments</span>
+      <span><i class="dot"></i>New drops every week</span>
+    </div>
+    <div class="ticker-group">
+      <span><i class="dot"></i>Free delivery over &#8377;999</span>
+      <span><i class="dot"></i>Curated picks across six departments</span>
+      <span><i class="dot"></i>Demo checkout &middot; no real payments</span>
+      <span><i class="dot"></i>New drops every week</span>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="home-sections">
   <section class="section" aria-label="Why shop with NovaMart">
     <div class="benefits">
       <div class="benefit"><span class="ico"><svg class="icon"><use href="#i-bolt"/></svg></span><div><h3>Quick ordering</h3><p>Add to cart and check out in a few taps.</p></div></div>
@@ -38,7 +65,7 @@
   </section>
 
   <section class="section" aria-labelledby="cats-title">
-    <div class="section-head"><div><h2 id="cats-title">Shop by category</h2></div><a class="see-all" href="{% url 'catalog:categories' %}">All categories <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+    <div class="section-head"><div><span class="eyebrow">01 &middot; Departments</span><h2 id="cats-title">Shop by category</h2></div><a class="see-all" href="{% url 'catalog:categories' %}">All categories <svg class="icon"><use href="#i-arrow"/></svg></a></div>
     <div class="cat-tiles">
       {% for c in categories %}
       <a class="cat-tile" href="{{ c.get_absolute_url }}"><img src="{{ c.image_url }}" alt="" loading="lazy"><span>{{ c.name }}</span></a>
@@ -47,27 +74,36 @@
   </section>
 
   <section class="section" aria-labelledby="trend-title">
-    <div class="section-head"><div><h2 id="trend-title">Trending now</h2><p>What shoppers have been adding over the last 30 days.</p></div><a class="see-all" href="{% url 'catalog:list' %}?sort=popular">View more <svg class="icon"><use href="#i-arrow"/></svg></a></div>
-    <div class="product-grid">{% for product in trending %}{% include "includes/product_card.html" %}{% empty %}<p class="muted">Products will appear here soon.</p>{% endfor %}</div>
+    <div class="section-head"><div><span class="eyebrow">02 &middot; Trending now</span><h2 id="trend-title">Trending now</h2><p>What shoppers have been adding over the last 30 days.</p></div><a class="see-all" href="{% url 'catalog:list' %}?sort=popular">View more <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+    <div class="product-grid rail">{% for product in trending %}{% include "includes/product_card.html" %}{% empty %}<p class="muted">Products will appear here soon.</p>{% endfor %}</div>
   </section>
 
   {% if offers %}
   <section class="section" aria-labelledby="deals-title">
     <div class="deal-band">
-      <div><h2 id="deals-title">Special offers</h2><p>Marked-down picks while stock lasts. Prices are already reduced.</p><a class="btn btn-dark" href="{% url 'catalog:list' %}?sort=price_asc">Browse by price</a></div>
+      <div><span class="eyebrow eyebrow-light">Limited time</span><h2 id="deals-title">Special offers</h2><p>Marked-down picks while stock lasts. Prices are already reduced.</p><a class="btn btn-dark" href="{% url 'catalog:list' %}?sort=price_asc">Browse by price</a></div>
       <div class="product-grid">{% for product in offers %}{% include "includes/product_card.html" %}{% endfor %}</div>
     </div>
   </section>
   {% endif %}
 
   <section class="section" aria-labelledby="best-title">
-    <div class="section-head"><div><h2 id="best-title">Best sellers</h2><p>The all-time favourites in our order history.</p></div></div>
-    <div class="product-grid">{% for product in best_sellers %}{% include "includes/product_card.html" %}{% endfor %}</div>
+    <div class="section-head"><div><span class="eyebrow">03 &middot; Favourites</span><h2 id="best-title">Best sellers</h2><p>The all-time favourites in our order history.</p></div></div>
+    <div class="product-grid rail">{% for product in best_sellers %}{% include "includes/product_card.html" %}{% endfor %}</div>
   </section>
 
   <section class="section" aria-labelledby="new-title">
-    <div class="section-head"><div><h2 id="new-title">New arrivals</h2></div><a class="see-all" href="{% url 'catalog:list' %}?sort=newest">Newest first <svg class="icon"><use href="#i-arrow"/></svg></a></div>
-    <div class="product-grid">{% for product in new_arrivals %}{% include "includes/product_card.html" %}{% endfor %}</div>
+    <div class="section-head"><div><span class="eyebrow">04 &middot; Just landed</span><h2 id="new-title">New arrivals</h2></div><a class="see-all" href="{% url 'catalog:list' %}?sort=newest">Newest first <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+    <div class="product-grid rail">{% for product in new_arrivals %}{% include "includes/product_card.html" %}{% endfor %}</div>
+  </section>
+
+  <section class="closing-cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Ready when you are.</h2>
+    <p>Browse six departments, build a cart and check out in under a minute. It is a demo, so no real money moves.</p>
+    <div class="cta">
+      <a class="btn btn-primary btn-lg" data-magnetic href="{% url 'catalog:list' %}">Start shopping <svg class="icon"><use href="#i-arrow"/></svg></a>
+      {% if not user.is_authenticated %}<a class="btn btn-ghost btn-lg" href="{% url 'accounts:register' %}">Create an account</a>{% endif %}
+    </div>
   </section>
 </div>
 {% endblock %}

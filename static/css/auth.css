@@ -1,32 +1,87 @@
-/* Shared login and registration screens. */
+/* ==========================================================================
+   Shared login and registration screens - split-screen aurora experience.
+   ========================================================================== */
+
 body.auth { background: var(--ink); }
+
 .auth-shell { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-.auth-art { position: relative; overflow: hidden; background: var(--ink); color: #fff; padding: var(--sp-7); display: flex; flex-direction: column; justify-content: space-between; }
-.auth-art::before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--sun) 0 40%, #ff9f1a 100%); right: -140px; bottom: -160px; }
-.auth-art::after { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; border: 36px solid #17315c; left: -90px; top: 22%; }
+
+/* ---- left: living aurora panel ---- */
+.auth-art {
+  position: relative; overflow: hidden;
+  background: var(--grad-ink);
+  color: #fff;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+}
+.auth-art::before {
+  content: ""; position: absolute; width: 60vmax; height: 60vmax; right: -20vmax; bottom: -32vmax;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 184, 28, .55), rgba(255, 107, 107, .28) 42%, transparent 70%);
+  filter: blur(28px);
+  animation: aurora-drift 18s ease-in-out infinite alternate;
+}
+.auth-art::after {
+  content: ""; position: absolute; width: 44vmax; height: 44vmax; left: -16vmax; top: -18vmax;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(91, 91, 245, .6), rgba(168, 85, 247, .28) 45%, transparent 70%);
+  filter: blur(28px);
+  animation: aurora-drift 23s ease-in-out infinite alternate-reverse;
+}
 .auth-art > * { position: relative; z-index: 2; }
+
 .auth-art .brand { color: #fff; }
-.auth-art .brand span b { color: var(--sun); }
-.auth-art h1 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); letter-spacing: -.04em; line-height: 1; max-width: 12ch; }
+.auth-art .brand span b { background: none; color: var(--sun); -webkit-text-fill-color: currentColor; }
+.auth-art h1 {
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  letter-spacing: -.045em; line-height: 1; max-width: 12ch;
+  background: linear-gradient(120deg, #fff 20%, #cfc2ff 60%, #ffd9a1);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
 .auth-art p { color: #c3d0e8; max-width: 40ch; }
+
 .auth-art .mini-shots { display: flex; gap: .7rem; margin-top: var(--sp-5); }
-.auth-art .mini-shots img { width: 92px; height: 92px; border-radius: 18px; object-fit: cover; border: 4px solid #fff; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
-.auth-art .mini-shots img:nth-child(1) { transform: rotate(-6deg); }
-.auth-art .mini-shots img:nth-child(2) { transform: rotate(3deg) translateY(10px); }
-.auth-art .mini-shots img:nth-child(3) { transform: rotate(-2deg); }
-.auth-panel { background: var(--surface); display: grid; place-items: center; padding: var(--sp-6) var(--sp-5); }
-.auth-card { width: min(420px, 100%); }
-.auth-card h2 { font-size: 1.9rem; margin-bottom: .3rem; }
+.auth-art .mini-shots img {
+  width: 92px; height: 92px; border-radius: 18px; object-fit: cover;
+  border: 4px solid rgba(255, 255, 255, .92);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .45);
+  animation: float-y 8s ease-in-out infinite;
+}
+.auth-art .mini-shots img:nth-child(1) { rotate: -6deg; }
+.auth-art .mini-shots img:nth-child(2) { rotate: 3deg; translate: 0 10px; animation-delay: -3s; animation-duration: 10s; }
+.auth-art .mini-shots img:nth-child(3) { rotate: -2deg; animation-delay: -6s; animation-duration: 7s; }
+
+/* ---- right: form panel ---- */
+.auth-panel { position: relative; overflow: hidden; background: var(--surface); display: grid; place-items: center; padding: var(--sp-6) var(--sp-5); }
+.auth-panel::before {
+  content: ""; position: absolute; width: 420px; height: 420px; right: -190px; top: -190px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 184, 28, .16), transparent 65%);
+}
+.auth-card { position: relative; width: min(420px, 100%); animation: auth-in .8s var(--ease-out) both; }
+@keyframes auth-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.auth-card h2 { font-size: 2rem; margin-bottom: .3rem; }
 .auth-card > p { color: var(--muted); }
 .auth-extra { display: flex; justify-content: space-between; align-items: center; margin: -.2rem 0 var(--sp-4); font-size: .9rem; }
 .auth-foot { margin-top: var(--sp-5); text-align: center; color: var(--muted); font-size: .92rem; }
-.demo-hint { margin-top: var(--sp-5); padding: .85rem 1rem; background: var(--paper); border: 1px dashed var(--line-strong); border-radius: var(--r-m); font-size: .84rem; color: var(--ink-2); }
+
+.demo-hint {
+  margin-top: var(--sp-5); padding: .85rem 1rem;
+  background: linear-gradient(135deg, var(--sun-soft), #fff);
+  border: 1px dashed var(--line-strong); border-radius: var(--r-m);
+  font-size: .84rem; color: var(--ink-2);
+}
 .demo-hint code { background: #fff; border: 1px solid var(--line); padding: .05rem .35rem; border-radius: 6px; font-size: .84rem; }
-.back-home { display: inline-flex; gap: .4rem; align-items: center; margin-bottom: var(--sp-5); font-size: .9rem; color: var(--muted); text-decoration: none; }
+
+.back-home { display: inline-flex; gap: .4rem; align-items: center; margin-bottom: var(--sp-5); font-size: .9rem; color: var(--muted); text-decoration: none; transition: color var(--dur-2), gap var(--dur-2) var(--ease-out); }
+.back-home:hover { color: var(--ink); gap: .6rem; }
+
 @media (max-width: 860px) {
   .auth-shell { grid-template-columns: 1fr; }
   .auth-art { padding: var(--sp-5); min-height: 0; gap: var(--sp-4); }
   .auth-art .mini-shots, .auth-art p { display: none; }
   .auth-art h1 { font-size: 2rem; max-width: none; }
   .auth-art::before { width: 280px; height: 280px; right: -90px; bottom: -120px; }
+  .auth-art::after { width: 220px; height: 220px; left: -80px; top: -100px; }
 }

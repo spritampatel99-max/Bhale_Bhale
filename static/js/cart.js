@@ -47,6 +47,10 @@
       NM.toast(data.message, data.ok ? "ok" : "error");
       if (data.ok) {
         setBadge(data.cart_count);
+        if (kind === "add" && btn) {
+          btn.classList.add("is-done");
+          setTimeout(() => btn.classList.remove("is-done"), 1100);
+        }
         if (kind !== "add") {
           const row = form.closest("[data-cart-row]");
           if (row && (kind === "remove" || !data.item)) {

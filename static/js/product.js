@@ -11,6 +11,18 @@
     });
   });
 
+  /* Hover zoom follows the pointer for a lens-like feel. */
+  const stageBox = stage && stage.closest(".stage");
+  if (stageBox) {
+    stageBox.addEventListener("pointermove", (e) => {
+      const r = stageBox.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100;
+      const y = ((e.clientY - r.top) / r.height) * 100;
+      stage.style.transformOrigin = x.toFixed(1) + "% " + y.toFixed(1) + "%";
+    });
+    stageBox.addEventListener("pointerleave", () => { stage.style.transformOrigin = "50% 50%"; });
+  }
+
   const wrap = document.querySelector("[data-stepper]");
   if (wrap) {
     const input = wrap.querySelector("input");
